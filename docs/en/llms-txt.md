@@ -1,4 +1,4 @@
-# silverstripe-llms-txt
+# llms.txt generator
 
 A SilverStripe `BuildTask` that auto-generates a standards-compliant `/public/llms.txt` file by crawling your site's `sitemap.xml` and extracting page titles and meta descriptions from each page's HTML.
 
@@ -12,8 +12,8 @@ A SilverStripe `BuildTask` that auto-generates a standards-compliant `/public/ll
 
 ## Requirements
 
-- SilverStripe CMS ^4 or ^5
-- PHP ^8.1
+- Silverstripe CMS ^6
+- PHP ^8.3
 - [wilr/silverstripe-googlesitemaps](https://github.com/wilr/silverstripe-googlesitemaps) (provides `/sitemap.xml`)
 - Guzzle HTTP (`guzzlehttp/guzzle`) — typically already a SilverStripe dependency
 
@@ -21,36 +21,18 @@ A SilverStripe `BuildTask` that auto-generates a standards-compliant `/public/ll
 
 ## Installation
 
-```bash
-composer require silverstripers/silverstripe-seo
-```
-
-Then run a `dev/build`:
+This task is part of `silverstripers/seo`. Once the module is installed, run a `dev/build`:
 
 ```bash
-sake dev/build flush=1
+vendor/bin/sake dev/build flush=1
 ```
 
 ---
 
 ## Usage
 
-### Via browser
-
-```
-https://yoursite.com/dev/tasks/generate-llms-txt
-```
-
-### Via CLI (sake)
-
 ```bash
-sake dev/tasks/GenerateLLMsTxtTask
-```
-
-### Via CLI (vendor/bin)
-
-```bash
-php vendor/silverstripe/framework/cli-script.php dev/tasks/GenerateLLMsTxtTask
+vendor/bin/sake tasks:generate-llms
 ```
 
 The task will write the output to `/public/llms.txt`. On success it prints:
@@ -177,7 +159,7 @@ To keep `llms.txt` up to date, schedule the task using a cron job:
 
 ```cron
 # Regenerate llms.txt every day at 2am
-0 2 * * * /path/to/sake dev/tasks/GenerateLLMsTxtTask >> /var/log/llms-txt.log 2>&1
+0 2 * * * /path/to/vendor/bin/sake tasks:generate-llms >> /var/log/llms-txt.log 2>&1
 ```
 
 ---

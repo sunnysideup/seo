@@ -10,6 +10,7 @@ This module enables advanced SEO functions for Silverstripe. It providers an SEO
 6. Robots.txt controller
 7. Canonical URL management
 8. Flexibility on extending
+9. Generation of an `llms.txt` file (see [docs/en/llms-txt.md](docs/en/llms-txt.md))
 
 ## Maintainers
 nivanka@silverstripers.com
@@ -17,7 +18,7 @@ nivanka@silverstripers.com
 
 ## Installation
 
-Use composer to install on your SilverStripe 4 website.
+Use composer to install on your Silverstripe 6 website.
 
 ```
 composer require silverstripers/seo dev-master
@@ -25,7 +26,7 @@ composer require silverstripers/seo dev-master
 
 ## Requirements
 
-1. SilverStripe 4+
+1. Silverstripe 6
 2. SilverStripe Reports
 3. SilverStripe Assets
 
